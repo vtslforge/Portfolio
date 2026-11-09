@@ -1,15 +1,21 @@
-
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Pacifico&family=Redaction+10:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap');
 @import "tailwindcss";
 
 :root {
   overflow-x: hidden;
-  background-color: #0d0e0f;
-  font-family: "JetBrains Mono", monospace;
+  color-scheme: light;
+  background-color: #ffffff;
+  color: #252a24;
+  font-family: "Redaction 10", serif;
 
-  --font-jetbrains: "JetBrains Mono", monospace;
-  --color-primary-text: #7c6f64;
-  --color-bold-text: #cab19c;
+  --color-primary-text: #60665e;
+  --color-accent: #5d762e;
+  --color-accent-warm: #a65324;
+  --color-accent-green: #397348;
+  --color-accent-rose: #965064;
+  --color-border: #e5e7e1;
+  --color-border-hover: #a8b98a;
 }
 
 /* Custom scrollbar */
@@ -23,16 +29,43 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1f1e1e;
+  background: #c9cdc5;
   border-radius: 20px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #1f1e1e;
+  background: #aeb4a8;
 }
 
 /* Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #1f1e1e transparent;
+  scrollbar-color: #c9cdc5 transparent;
+}
+
+@theme {
+  --font-mono: "JetBrains Mono", monospace;
+  --font-cursive:"Roboto Slab", serif;
+
+}
+
+@layer components {
+  .text-normal {
+    @apply text-[1rem] sm:text-[1.1rem] lg:text-[1.2rem] xl:text-[1rem];
+  }
+
+  .text-header {
+    @apply text-[1rem] sm:text-[1rem] lg:text-[1rem] xl:text-[1rem] font-cursive;
+  }
+
+  .text-skills {
+    @apply text-[0.8rem] font-mono;
+  }
+}
+
+
+.react-activity-calendar rect {
+  stroke: none !important;
+  outline: none !important;
+
 }

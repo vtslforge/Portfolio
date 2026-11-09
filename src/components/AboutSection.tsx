@@ -1,19 +1,17 @@
-import { useState } from "react";
-
 const skills = [
-  { name: "TypeScript", color: "#d3869b" },
-  { name: "Python", color: "#b8c572" },
-  { name: "Java", color: "#a76b7b" },
-  { name: "React", color: "#86b88a" },
-  { name: "Node.js", color: "#b8c572" },
-  { name: "Express", color: "#88bfb3" },
-  { name: "Tailwind CSS", color: "#88bfb3" },
-  { name: "Figma", color: "#88bfb3" },
-  { name: "PostgreSQL", color: "#ef7d6e" },
-  { name: "Docker", color: "#86b88a" },
-  { name: "Vercel", color: "#d4be98" },
-  { name: "Git", color: "#e0b05e" },
-  { name: "Notion", color: "#f09658" },
+  { name: "TypeScript", color: "#965064" },
+  { name: "Python", color: "#5d762e" },
+  { name: "Java", color: "#965064" },
+  { name: "React", color: "#397348" },
+  { name: "Node.js", color: "#5d762e" },
+  { name: "Express", color: "#32766b" },
+  { name: "Tailwind CSS", color: "#32766b" },
+  { name: "Figma", color: "#32766b" },
+  { name: "PostgreSQL", color: "#b74d43" },
+  { name: "Docker", color: "#397348" },
+  { name: "Vercel", color: "#8b642e" },
+  { name: "Git", color: "#93600f" },
+  { name: "Notion", color: "#a65324" },
 ];
 
 const socialLinks = [
@@ -37,36 +35,35 @@ const socialLinks = [
 ];
 
 const AboutSection = () => {
-  const [Resume, setResume] = useState<string>("Resume");
+  // const [Resume, setResume] = useState<string>("Resume");
   return (
     <main className="flex-5 flex flex-col justify-evenly mt-10 gap-8 md:gap-6 md:mt-0">
-      <p className="text-(--color-primary-text) text-sm">~ About me</p>
-      <p className="text-(--color-bold-text) font-extrabold text-xl md:text-2xl">
+      <p className="text-(--color-primary-text) text-3xl text-header">
         Vatsalya Singh
       </p>
-      <p className="text-(--color-primary-text) text-sm md:text-[1rem]">
+      <p className="text-(--color-primary-text) text-normal">
         I'm a full-stack developer who loves building AI-powered software,
         modern web experiences, and intelligent applications.
       </p>
-      <span className="flex text-sm  items-center gap-2">
+      <span className="flex items-center gap-2">
         <img
           src="/pin.svg"
           className="h-4 -rotate-90 w-4"
           alt="pined project"
         />
-        <div className="text-sm md:text-[1rem] text-(--color-primary-text)">
+        <div className="text-(--color-primary-text) text-normal">
           Building
           <a href="https://github.com/vtslforge/Rootwise.git">
-            <span className="text-[#f09658]"> Rootwise</span>
+            <span className="text-(--color-accent-warm)"> Rootwise</span>
           </a>
         </div>
       </span>
-      <section className="flex flex-wrap gap-x-1 gap-y-1">
+      <section className="flex flex-wrap gap-x-1 gap-y-1 ">
         {skills.map((skill) => (
           <div
             key={skill.name}
             style={{ color: skill.color }}
-            className="w-fit p-1 border border-amber-50/10 text-[12px] cursor-default px-2"
+            className="w-fit border border-(--color-border) cursor-default px-2 text-skills"
           >
             {skill.name}
           </div>
@@ -86,12 +83,12 @@ const AboutSection = () => {
           </a>
         ))}
       </section>
-      <button
+      {/* <button
         onClick={() => setResume("Cooking soon")}
-        className=" md:text-[1rem] w-fit border border-amber-50/10 text-(--color-primary-text) text-sm p-1 px-2 hover:border-[#b9c57244] cursor-pointer"
+        className="text-normal w-fit border border-(--color-border) text-(--color-primary-text) px-1 hover:border-(--color-border-hover) cursor-pointer"
       >
         {Resume}
-      </button>
+      </button> */}
     </main>
   );
 };

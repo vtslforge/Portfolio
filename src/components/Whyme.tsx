@@ -3,23 +3,17 @@ const Whyme = () => {
     <main className="mt-12" aria-labelledby="projects-heading">
       {/* Projects Heading */}
       <div className="flex items-center gap-2">
-        <img
-          src="/pinVar2.svg"
-          className="h-4 w-4 -rotate-45"
-          alt=""
-          aria-hidden="true"
-        />
 
         <h2
           id="projects-heading"
-          className="text-sm md:text-[1rem] text-[#b8c572]"
+          className="text-(--color-accent) text-header"
         >
           Why Me?
         </h2>
       </div>
 
-      <article className="border border-amber-50/10 p-3 mt-6 ">
-        <p className="text-(--color-primary-text) text-sm md:text-[1rem] leading-relaxed">
+      <article className="border border-(--color-border) p-3 mt-6 text-normal">
+        <p className="text-(--color-primary-text)">
           I'm a developer who enjoys writing code, exploring new technologies,
           and turning ideas into reality. There's always something new I'm
           curious to learn or experiment with.

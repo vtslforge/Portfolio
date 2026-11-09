@@ -2,22 +2,17 @@ import { GitHubCalendar } from "react-github-calendar";
 
 const GitHubContribution = () => {
   return (
-    <section className="mt-12 w-full border border-amber-50/10 p-4 sm:p-5">
+    <section className="mt-12 w-full border border-(--color-border) bg-white p-4 sm:p-5">
       <div className="flex justify-center overflow-x-auto text-(--color-primary-text)">
         <GitHubCalendar
           username="vtslforge"
-          colorScheme="dark"
+          colorScheme="light"
           blockSize={12}
           blockMargin={3}
-          fontSize={10}
+          blockRadius={6}
+          fontSize={14}
           theme={{
-            dark: [
-              "#202322",
-              "#263d32", 
-              "#315844", 
-              "#477b59", 
-              "#a3b86c",
-            ],
+            light: ["#F8F5F6", "#CDA8B0", "#A76B7B", "#965064", "#603344"],
           }}
           showTotalCount
         />
