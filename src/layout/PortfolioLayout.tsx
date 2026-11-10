@@ -9,7 +9,7 @@ const PortfolioLayout = () => {
     <main className="h-screen w-screen flex justify-center text-(--color-bold-text) leading-relaxed">
       <Suspense fallback={<Loader/>}>
         <Navbar />
-        <section className="w-full sm:w-full md:w-full lg:w-[78vw] xl:w-[66vw] 2xl:w-[45vw] p-3 mt-[6vh]">
+        <section className="w-full sm:w-full md:w-full lg:w-[78vw] xl:w-[66vw] 2xl:w-[45vw] p-2 pt-0 mt-[6vh]">
           <HomePage />
         </section>
       </Suspense>

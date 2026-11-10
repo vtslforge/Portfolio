@@ -1,94 +1,198 @@
+import { CgInstagram } from "react-icons/cg";
+import { VscGithubAlt } from "react-icons/vsc";
+import { FaXTwitter } from "react-icons/fa6";
+import { FaLinkedinIn } from "react-icons/fa6";
+import { IoMailOutline } from "react-icons/io5";
+import { RiExternalLinkFill } from "react-icons/ri";
+
+import { useRef } from "react";
+import { motion } from "motion/react";
+
 const skills = [
-  { name: "TypeScript", color: "#965064" },
-  { name: "Python", color: "#5d762e" },
-  { name: "Java", color: "#965064" },
-  { name: "React", color: "#397348" },
-  { name: "Node.js", color: "#5d762e" },
-  { name: "Express", color: "#32766b" },
-  { name: "Tailwind CSS", color: "#32766b" },
-  { name: "Figma", color: "#32766b" },
-  { name: "PostgreSQL", color: "#b74d43" },
-  { name: "Docker", color: "#397348" },
-  { name: "Vercel", color: "#8b642e" },
-  { name: "Git", color: "#93600f" },
-  { name: "Notion", color: "#a65324" },
+  { name: "TypeScript", color: "#3178C6" },
+  { name: "Python", color: "#3776AB" },
+  { name: "Java", color: "#E76F00" },
+  { name: "React", color: "#61DAFB" },
+  { name: "Node.js", color: "#5FA04E" },
+  { name: "Express", color: "#9CA3AF" },
+  { name: "Tailwind CSS", color: "#06B6D4" },
+  { name: "Figma", color: "#F24E1E" },
+  { name: "PostgreSQL", color: "#4169E1" },
+  { name: "Docker", color: "#2496ED" },
+  { name: "Vercel", color: "#FFFFFF" },
+  { name: "Git", color: "#F05032" },
+  { name: "Notion", color: "#FFFFFF" },
 ];
 
 const socialLinks = [
   {
     name: "GitHub",
-    icon: "/github.svg",
+    icon: VscGithubAlt,
     url: "https://github.com/vtslforge",
   },
-  { name: "X", icon: "/x.svg", url: "https://x.com/sudo_npc" },
+  {
+    name: "X",
+    icon: FaXTwitter,
+    url: "https://x.com/sudo_npc",
+  },
   {
     name: "LinkedIn",
-    icon: "/linkedin.svg",
+    icon: FaLinkedinIn,
     url: "https://www.linkedin.com/in/vtslforge",
   },
-  { name: "Email", icon: "/mail.svg", url: "mailto:singhvatsalya16@gmail.com" },
   {
     name: "Instagram",
-    icon: "/instagram.svg",
+    icon: CgInstagram,
     url: "https://www.instagram.com/",
+  },
+  {
+    name: "Email",
+    icon: IoMailOutline,
+    url: "mailto:singhvatsalya16@gmail.com",
   },
 ];
 
 const AboutSection = () => {
-  // const [Resume, setResume] = useState<string>("Resume");
+  const audioHeaderPoster = useRef<HTMLAudioElement>(null);
+  const fadeInterval = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const fadeAudio = (audio: HTMLAudioElement, target: number) => {
+    if (fadeInterval.current) {
+      clearInterval(fadeInterval.current);
+    }
+
+    fadeInterval.current = setInterval(() => {
+      const difference = target - audio.volume;
+
+      if (Math.abs(difference) <= 0.05) {
+        audio.volume = target;
+        if (fadeInterval.current) clearInterval(fadeInterval.current);
+        fadeInterval.current = null;
+
+        if (target === 0) {
+          audio.pause();
+          audio.currentTime = 0;
+        }
+        return;
+      }
+
+      audio.volume += Math.sign(difference) * 0.05;
+    }, 50);
+  };
+
+  const playAudio = async () => {
+    const audio = audioHeaderPoster.current;
+    if (!audio) return;
+
+    audio.loop = true;
+    audio.volume = 0;
+    audio.currentTime = 0;
+
+    try {
+      await audio.play();
+      fadeAudio(audio, 0.7);
+    } catch (error) {
+      console.error("Audio playback failed:", error);
+    }
+  };
+
+  const stopAudio = () => {
+    const audio = audioHeaderPoster.current;
+    if (!audio) return;
+
+    fadeAudio(audio, 0);
+  };
+
   return (
-    <main className="flex-5 flex flex-col justify-evenly mt-10 gap-8 md:gap-6 md:mt-0">
-      <p className="text-(--color-primary-text) text-3xl text-header">
-        Vatsalya Singh
-      </p>
-      <p className="text-(--color-primary-text) text-normal">
-        I'm a full-stack developer who loves building AI-powered software,
-        modern web experiences, and intelligent applications.
-      </p>
-      <span className="flex items-center gap-2">
-        <img
-          src="/pin.svg"
-          className="h-4 -rotate-90 w-4"
-          alt="pined project"
+    <main className="flex-5 flex flex-col justify-evenly gap-8 md:gap-6">
+      <section
+        className="h-40 sm:h-50 md:h-70 lg:h-60 overflow-hidden rounded-sm touch-pan-y"
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse") playAudio();
+        }}
+        onPointerLeave={(e) => {
+          if (e.pointerType === "mouse") stopAudio();
+        }}
+        onPointerDown={(e) => {
+          if (e.pointerType === "touch") playAudio();
+        }}
+        onPointerUp={(e) => {
+          if (e.pointerType === "touch") stopAudio();
+        }}
+        onPointerCancel={stopAudio}
+        onContextMenu={(e) => e.preventDefault()}
+      >
+        <video
+          src="/strom.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="w-full h-full object-cover"
+          style={{ objectPosition: "90% 90%" }}
         />
-        <div className="text-(--color-primary-text) text-normal">
-          Building
-          <a href="https://github.com/vtslforge/Rootwise.git">
-            <span className="text-(--color-accent-warm)"> Rootwise</span>
+
+        <audio ref={audioHeaderPoster} src="/header.mp3" preload="auto" loop />
+      </section>
+
+      {/* ---------------------------- Profile description & stac ---------------------------------------------------- */}
+      <section className="w-full flex gap-3 h-30">
+        <figure className="overflow-hidden rounded-2xl">
+          <img src="image.png" alt="" className="h-full " />
+        </figure>
+
+        <article className="flex flex-col gap-2 justify-end h-full text-normal">
+          <span className="text-(--color-header-text) font-poppins flex items-center gap-2 text-3xl text-nowrap ">
+            <p>Vatsalya</p>
+            <img src="/verified.png" className="h-5 w-5" alt="" />
+          </span>
+          <p className="">Full-Stack Dev - Web & AI Systems</p>
+          <div className="flex items-center gap-4 pt-2">
+            {socialLinks.map(({ name, icon: Icon, url }) => (
+              <a
+                key={name}
+                href={url}
+                target={name === "Email" ? undefined : "_blank"}
+                rel="noopener noreferrer"
+                aria-label={name}
+                title={name}
+                className="text-muted-foreground hover:text-foreground transition-all duration-200 hover:-translate-y-0.5"
+              >
+                <Icon size={18} />
+              </a>
+            ))}
+          </div>
+        </article>
+      </section>
+      {/* ---------------------------- Location and CV--------------------------------------------------- */}
+      <section className="items-start gap-2 flex flex-col">
+        <p className="text-normal">Bengaluru, Karnataka, India &nbsp; He/Him</p>
+        <div className="flex items-center gap-2 text-sm">
+          <span className="text-muted-foreground">Building</span>
+          <a
+            href="https://github.com/vtslforge/Rootwise.git"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 transition-colors hover:text-[#a76b7b]"
+          >
+            Rootwise
+            <RiExternalLinkFill className="h-3.5 w-3.5" />
           </a>
         </div>
-      </span>
-      <section className="flex flex-wrap gap-x-1 gap-y-1 ">
+      </section>
+
+      {/* ---------------------------- Skills--------------------------------------------------- */}
+      <section className="flex flex-wrap gap-2 ">
         {skills.map((skill) => (
-          <div
+          <motion.div
             key={skill.name}
-            style={{ color: skill.color }}
-            className="w-fit border border-(--color-border) cursor-default px-2 text-skills"
+            whileHover={{ color: skill.color }}
+            className="w-fit bg-[#1b1b1b] cursor-default px-2 p-1 rounded-sm text-skills"
           >
             {skill.name}
-          </div>
+          </motion.div>
         ))}
       </section>
-      <section className="flex items-center gap-6">
-        {socialLinks.map((social) => (
-          <a
-            key={social.name}
-            href={social.url}
-            target={social.name === "Email" ? undefined : "_blank"}
-            rel={social.name === "Email" ? undefined : "noopener noreferrer"}
-            aria-label={social.name}
-            title={social.name}
-          >
-            <img src={social.icon} alt="" className="h-5 w-5" />
-          </a>
-        ))}
-      </section>
-      {/* <button
-        onClick={() => setResume("Cooking soon")}
-        className="text-normal w-fit border border-(--color-border) text-(--color-primary-text) px-1 hover:border-(--color-border-hover) cursor-pointer"
-      >
-        {Resume}
-      </button> */}
     </main>
   );
 };

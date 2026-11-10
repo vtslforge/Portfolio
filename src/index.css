@@ -1,24 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Pacifico&family=Redaction+10:ital,wght@0,400;0,700;1,400&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 @import "tailwindcss";
 
 :root {
   overflow-x: hidden;
-  color-scheme: light;
-  background-color: #ffffff;
-  color: #252a24;
-  font-family: "Redaction 10", serif;
+  background-color: #141413;
+  font-family: "Inter", sans-serif;
+  color: #ffffff81;
 
-  --color-primary-text: #60665e;
-  --color-accent: #5d762e;
-  --color-accent-warm: #a65324;
-  --color-accent-green: #397348;
-  --color-accent-rose: #965064;
-  --color-border: #e5e7e1;
-  --color-border-hover: #a8b98a;
+  --color-primary-text: #c51b1b;
+  --color-header-text: #fffffffa;
+  --color-border: #303030;
 }
-
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 3px;
   height: 3px;
@@ -29,7 +21,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c9cdc5;
+  background: #313131;
   border-radius: 20px;
 }
 
@@ -40,32 +32,29 @@
 /* Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #c9cdc5 transparent;
+  scrollbar-color: #1b1b1b transparent;
 }
 
 @theme {
   --font-mono: "JetBrains Mono", monospace;
-  --font-cursive:"Roboto Slab", serif;
-
+  --font-poppins: "Poppins", sans-serif;
 }
 
 @layer components {
   .text-normal {
-    @apply text-[1rem] sm:text-[1.1rem] lg:text-[1.2rem] xl:text-[1rem];
+    @apply text-[.8rem] sm:text-[1.1rem] lg:text-[1.2rem] xl:text-[1rem];
   }
 
   .text-header {
-    @apply text-[1rem] sm:text-[1rem] lg:text-[1rem] xl:text-[1rem] font-cursive;
+    @apply text-[1rem] sm:text-[1rem] lg:text-[1rem] xl:text-[1rem];
   }
 
   .text-skills {
-    @apply text-[0.8rem] font-mono;
+    @apply text-[.6rem] sm:text-[0.8rem] font-mono;
   }
 }
-
 
 .react-activity-calendar rect {
   stroke: none !important;
   outline: none !important;
-
 }

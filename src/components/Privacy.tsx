@@ -6,7 +6,7 @@ const Privacy = () => {
   return (
     <footer className="mt-10 border-t border-(--color-border) py-5">
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-        <p className="text-(--color-primary-text) text-normal ">
+        <p className="text-normal ">
           © {new Date().getFullYear()} Vatsalya Singh. All rights reserved.
         </p>
 
@@ -14,28 +14,28 @@ const Privacy = () => {
           <button
             type="button"
             onClick={() => setShowPrivacyNote(true)}
-            className="text-(--color-primary-text) cursor-pointer underline-offset-2 hover:underline text-normal"
+            className="hover:underline text-normal"
           >
             Privacy
           </button>
 
           {showPrivacyNote && (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm p-4">
-              <div className="w-full max-w-sm border border-(--color-border) bg-white p-5 shadow-xl">
+              <div className="w-full max-w-sm border border-(--color-border) p-5 bg-black shadow-xl">
                 <div className="mb-3 flex items-center justify-between gap-3">
-                  <p className="text-(--color-bold-text) text-normal" >
+                  <p className="text-normal" >
                     Privacy Notice
                   </p>
 
                   <button
                     type="button"
                     onClick={() => setShowPrivacyNote(false)}
-                    className="text-(--color-accent) hover:text-(--color-bold-text) text-normal"
+                    className="hover:text-(--color-bold-text) text-normal"
                   >
                     Close
                   </button>
                 </div>
-                <p className="leading-5 text-(--color-primary-text) text-normal">
+                <p className="leading-5 text-normal">
                   This portfolio is a personal website created to showcase my
                   work, projects, and professional interests.
                   <br />

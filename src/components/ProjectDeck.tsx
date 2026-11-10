@@ -1,3 +1,7 @@
+import { motion } from "motion/react";
+import { MdArrowOutward } from "react-icons/md";
+import { FaCode } from "react-icons/fa6";
+
 const ProjectDeck = () => {
   const projects = [
     {
@@ -6,11 +10,10 @@ const ProjectDeck = () => {
         "OrbitSpace is a personal productivity and learning workspace. It brings task planning, a learning library, and saved resources together in one dashboard.",
 
       tech: [
-        { name: "TypeScript", color: "#965064" },
-        { name: "React", color: "#32766b" },
-        { name: "Clerk Auth", color: "#965064" },
-        { name: "Tailwind CSS", color: "#32766b" },
-        { name: "React Player", color: "#8b642e" },
+        { name: "TypeScript", color: "#3178C6" },
+        { name: "React", color: "#61DAFB" },
+        { name: "Tailwind CSS", color: "#06B6D4" },
+        { name: "React Player", color: "#E879F9" },
       ],
 
       image: "/Projects/orbitSpace.png",
@@ -21,14 +24,14 @@ const ProjectDeck = () => {
     {
       projectName: "Rootwise",
       description:
-        "Rootwise under development - A social platfrom for your ideas",
+        "Rootwise under development - A social platform for your ideas.",
 
       tech: [
-        { name: "TypeScript", color: "#965064" },
-        { name: "React", color: "#32766b" },
-        { name: "BetterAuth", color: "#965064" },
-        { name: "Tailwind CSS", color: "#32766b" },
-        { name: "Express", color: "#8b642e" },
+        { name: "TypeScript", color: "#3178C6" },
+        { name: "React", color: "#61DAFB" },
+        { name: "Better Auth", color: "#E879F9" },
+        { name: "Tailwind CSS", color: "#06B6D4" },
+        { name: "Express", color: "#9CA3AF" },
       ],
 
       image: "/Projects/Rootwise.png",
@@ -40,45 +43,36 @@ const ProjectDeck = () => {
     <main className="mt-12" aria-labelledby="projects-heading">
       {/* Projects Heading */}
       <div className="flex items-center gap-2">
-
-        <h2
-          id="projects-heading"
-          className="text-header text-(--color-accent)"
-        >
+        <h2 className="text-header text-(--color-header-text) font-poppins">
           Projects
         </h2>
       </div>
 
       {/* Projects Cards */}
-      <div className="mt-3 flex flex-col gap-3">
+      <div className="mt-3 flex flex-col gap-9 border-dotted border-(--color-border) border p-3">
         {projects.map((project) => (
           <article
             key={project.projectName}
             aria-labelledby={`project-${project.projectName}`}
-            className="border border-(--color-border) mt-3 flex flex-col md:flex-row gap-3 p-3 hover:border-(--color-border-hover)"
+            className="flex flex-col md:flex-row gap-3"
           >
             {/* Project Image */}
-            <figure className="aspect-video flex-1">
-              <img
+            <figure className="aspect-video flex-1 overflow-hidden rounded-md">
+              <motion.img
+                whileHover={{ scale: 1.05 }}
                 src={project.image}
                 alt={`Screenshot of ${project.projectName} application`}
-                className="object-cover h-full w-full"
+                className="object-cover h-full w-full rounded-md"
                 loading="lazy"
               />
             </figure>
 
             {/* Project Details */}
             <div className="flex-1 flex flex-col gap-4">
-              <h3
-                id={`project-${project.projectName}`}
-                className="text-(--color-accent) text-header"
-              >
+              <h3 className="text-md text-(--color-header-text) font-poppins">
                 {project.projectName}
               </h3>
-
-              <p className="text-(--color-primary-text) text-normal">
-                {project.description}
-              </p>
+              <p>{project.description}</p>
 
               {/* Technologies */}
               <ul
@@ -86,17 +80,16 @@ const ProjectDeck = () => {
                 aria-label={`Technologies used in ${project.projectName}`}
               >
                 {project.tech.map((tech) => (
-                  <li
+                  <motion.li
+                    whileHover={{ color: tech.color }}
                     key={tech.name}
-                    className="w-fit border border-(--color-border) p-1 px-2 cursor-default text-skills"
-                    style={{ color: tech.color }}
+                    className="w-fit bg-[#1b1b1b] cursor-default px-2 p-1 rounded-sm text-skills"
                   >
                     {tech.name}
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
 
-              {/* Project Links */}
               {/* Project Links */}
               <div className="mt-auto flex flex-wrap gap-2">
                 {project.link && (
@@ -107,8 +100,8 @@ const ProjectDeck = () => {
                     aria-label={`View ${project.projectName} live demo (opens in a new tab)`}
                     className="inline-flex items-center justify-center"
                   >
-                    <span className="text-normal w-fit border border-(--color-border) text-(--color-primary-text) px-1 hover:border-(--color-border-hover) cursor-pointer">
-                      Live Demo
+                    <span className="text-normal flex items-center gap-1 w-fit bg-[#1b1b1b] cursor-pointer px-2 p-1 rounded-sm">
+                      Live Demo<MdArrowOutward />
                     </span>
                   </a>
                 )}
@@ -121,8 +114,8 @@ const ProjectDeck = () => {
                     aria-label={`View ${project.projectName} source code on GitHub (opens in a new tab)`}
                     className="inline-flex items-center justify-center"
                   >
-                    <span className="text-normal w-fit border border-(--color-border) text-(--color-primary-text) px-1 hover:border-(--color-border-hover) cursor-pointer">
-                      Source Code
+                    <span className="text-normal flex items-center gap-2 w-fit bg-[#1b1b1b] cursor-pointer px-2 p-1 rounded-sm">
+                      Code <FaCode />
                     </span>
                   </a>
                 )}

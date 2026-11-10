@@ -2,8 +2,14 @@ import { GitHubCalendar } from "react-github-calendar";
 
 const GitHubContribution = () => {
   return (
-    <section className="mt-12 w-full border border-(--color-border) bg-white p-4 sm:p-5">
-      <div className="flex justify-center overflow-x-auto text-(--color-primary-text)">
+    <section className="mt-12 w-full">
+      <span className="flex items-center gap-3">
+        <h2 className="text-header text-(--color-header-text) font-poppins">
+          GitHub
+        </h2>
+        <p className="text-[12px]">@vtslforge</p>
+      </span>
+      <div className="flex justify-center overflow-x-auto border border-dotted border-(--color-border) py-3 mt-3">
         <GitHubCalendar
           username="vtslforge"
           colorScheme="light"
