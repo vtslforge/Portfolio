@@ -12,7 +12,7 @@ const Whyme = () => {
       </div>
 
       <article className="text-normal pt-3">
-        <ul className="space-y-6">
+        <ul>
           <li>
             I'm a developer who enjoys writing code, exploring new technologies,
             and turning ideas into reality. There's always something new I'm
