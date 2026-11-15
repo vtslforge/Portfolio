@@ -1,11 +1,10 @@
+import { useEffect, useRef, useState } from "react";
+
 import { CgInstagram } from "react-icons/cg";
 import { VscGithubAlt } from "react-icons/vsc";
-import { FaXTwitter } from "react-icons/fa6";
-import { FaLinkedinIn } from "react-icons/fa6";
+import { FaXTwitter, FaLinkedinIn } from "react-icons/fa6";
 import { IoMailOutline } from "react-icons/io5";
 import { RiExternalLinkFill } from "react-icons/ri";
-
-import { useRef } from "react";
 import { motion } from "motion/react";
 
 const skills = [
@@ -56,6 +55,42 @@ const AboutSection = () => {
   const audioHeaderPoster = useRef<HTMLAudioElement>(null);
   const fadeInterval = useRef<ReturnType<typeof setInterval> | null>(null);
 
+  const [visitors, setVisitors] = useState<number | null>(null);
+  const [visitorLoading, setVisitorLoading] = useState(true);
+
+  // Fetch visitors count
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const fetchVisitors = async () => {
+      try {
+        const response = await fetch("/api/visitors", {
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch visitors");
+        }
+
+        const data: { visitors: number } = await response.json();
+        setVisitors(data.visitors);
+      } catch (error) {
+        if (error instanceof Error && error.name !== "AbortError") {
+          setVisitors(null);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setVisitorLoading(false);
+        }
+      }
+    };
+
+    fetchVisitors();
+
+    return () => controller.abort();
+  }, []);
+
+  // Audio fade effect
   const fadeAudio = (audio: HTMLAudioElement, target: number) => {
     if (fadeInterval.current) {
       clearInterval(fadeInterval.current);
@@ -66,13 +101,18 @@ const AboutSection = () => {
 
       if (Math.abs(difference) <= 0.05) {
         audio.volume = target;
-        if (fadeInterval.current) clearInterval(fadeInterval.current);
+
+        if (fadeInterval.current) {
+          clearInterval(fadeInterval.current);
+        }
+
         fadeInterval.current = null;
 
         if (target === 0) {
           audio.pause();
           audio.currentTime = 0;
         }
+
         return;
       }
 
@@ -103,8 +143,18 @@ const AboutSection = () => {
     fadeAudio(audio, 0);
   };
 
+  // Cleanup audio interval
+  useEffect(() => {
+    return () => {
+      if (fadeInterval.current) {
+        clearInterval(fadeInterval.current);
+      }
+    };
+  }, []);
+
   return (
     <main className="flex-5 flex flex-col justify-evenly gap-8 md:gap-6">
+      {/* Header video and audio */}
       <section
         className="h-40 sm:h-50 md:h-70 lg:h-60 overflow-hidden rounded-sm touch-pan-y"
         onPointerEnter={(e) => {
@@ -135,19 +185,21 @@ const AboutSection = () => {
         <audio ref={audioHeaderPoster} src="/header.mp3" preload="auto" loop />
       </section>
 
-      {/* ---------------------------- Profile description & stac ---------------------------------------------------- */}
+      {/* Profile description and social links */}
       <section className="w-full flex gap-3 h-30">
         <figure className="overflow-hidden rounded-2xl">
-          <img src="image.png" alt="" className="h-full " />
+          <img src="image.png" alt="" className="h-full" />
         </figure>
 
         <article className="flex flex-col gap-2 justify-end h-full text-normal">
-          <span className="text-(--color-header-text) font-poppins flex items-center gap-2 text-3xl text-nowrap ">
+          <span className="text-(--color-header-text) font-poppins flex items-center gap-2 text-3xl text-nowrap">
             <p>Vatsalya</p>
             <img src="/verified.png" className="h-5 w-5" alt="" />
           </span>
-          <p className="">Full-Stack Dev - Web & AI Systems</p>
-          <div className="flex items-center gap-4 pt-2">
+
+          <p>Full-Stack Dev - Web & AI Systems</p>
+
+          <div className="flex items-center gap-4">
             {socialLinks.map(({ name, icon: Icon, url }) => (
               <a
                 key={name}
@@ -162,13 +214,26 @@ const AboutSection = () => {
               </a>
             ))}
           </div>
+
+          {/* Visitor count */}
+          <p className="text-[12px]">
+            Visitors:{" "}
+            {visitorLoading
+              ? "Loading..."
+              : visitors !== null
+                ? visitors.toLocaleString()
+                : "Unavailable"}
+          </p>
         </article>
       </section>
-      {/* ---------------------------- Location and CV--------------------------------------------------- */}
+
+      {/* Location and CV */}
       <section className="items-start gap-2 flex flex-col">
         <p className="text-normal">Bengaluru, Karnataka, India &nbsp; He/Him</p>
+
         <div className="flex items-center gap-2 text-sm">
           <span className="text-muted-foreground">Building</span>
+
           <a
             href="https://github.com/vtslforge/Rootwise.git"
             target="_blank"
@@ -181,8 +246,8 @@ const AboutSection = () => {
         </div>
       </section>
 
-      {/* ---------------------------- Skills--------------------------------------------------- */}
-      <section className="flex flex-wrap gap-2 ">
+      {/* Skills */}
+      <section className="flex flex-wrap gap-2">
         {skills.map((skill) => (
           <motion.div
             key={skill.name}

@@ -40,7 +40,7 @@ const Privacy = () => {
                   work, projects, and professional interests.
                   <br />
                   <br />
-                  I use Umami Analytics to understand website traffic and
+                  I use posthog Analytics to understand website traffic and
                   improve the experience. Some features may rely on third-party
                   services such as GitHub, Google Fonts, and external visual
                   effects, which may process basic technical information.
