@@ -1,10 +1,6 @@
-
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 
-export default async function handler(
-  req: VercelRequest,
-  res: VercelResponse
-) {
+export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "GET") {
     return res.status(405).json({ message: "Method not allowed" });
   }
@@ -35,14 +31,12 @@ export default async function handler(
           query: {
             kind: "HogQLQuery",
             query: `
-              SELECT count(DISTINCT person_id)
-              FROM events
-              WHERE event = '$pageview'
-              AND timestamp >= now() - INTERVAL 30 DAY
-            `,
+                    SELECT count(DISTINCT person_id)
+                    FROM events
+                    WHERE event = '$pageview'`,
           },
         }),
-      }
+      },
     );
 
     const result = await response.json();
@@ -60,7 +54,6 @@ export default async function handler(
     return res.status(200).json({
       visitors: Number(result.results[0][0]),
     });
-
   } catch (error) {
     console.error(error);
 
