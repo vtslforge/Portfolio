@@ -7,7 +7,7 @@ const Whyme = () => {
           id="projects-heading"
           className="text-header text-(--color-header-text) font-poppins"
         >
-          Why Me?
+          WHY ME?
         </h2>
       </div>
 

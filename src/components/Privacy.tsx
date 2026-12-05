@@ -14,7 +14,7 @@ const Privacy = () => {
           <button
             type="button"
             onClick={() => setShowPrivacyNote(true)}
-            className="hover:underline text-normal"
+            className="hover:underline text-normal cursor-pointer"
           >
             Privacy
           </button>
@@ -30,7 +30,7 @@ const Privacy = () => {
                   <button
                     type="button"
                     onClick={() => setShowPrivacyNote(false)}
-                    className="hover:text-(--color-bold-text) text-normal"
+                    className="hover:text-(--color-bold-text) text-normal cursor-pointer"
                   >
                     Close
                   </button>

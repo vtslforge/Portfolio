@@ -5,7 +5,7 @@ const GitHubContribution = () => {
     <section className="mt-12 w-full">
       <span className="flex items-center gap-3">
         <h2 className="text-header text-(--color-header-text) font-poppins">
-          GitHub
+          GITHUB
         </h2>
         <p className="text-[12px]">@vtslforge</p>
       </span>

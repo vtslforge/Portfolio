@@ -49,9 +49,6 @@
     @apply text-[1rem] sm:text-[1rem] lg:text-[1rem] xl:text-[1rem];
   }
 
-  .text-skills {
-    @apply text-[.6rem] sm:text-[0.8rem] font-mono;
-  }
 }
 
 .react-activity-calendar rect {

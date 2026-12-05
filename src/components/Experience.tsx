@@ -7,12 +7,12 @@ const Experience = () => {
           id="projects-heading"
           className="text-header text-(--color-header-text) font-poppins"
         >
-          Experience
+          EXPERIENCE
         </h2>
       </div>
 
-      <article className="text-normal pt-3">
-        <section className="mt-3">
+      <article className="text-normal mt-3">
+        <section>
           <span>
             <h1 className="text-[#ffffffe1]">Independent developer</h1>
             <p className="text-sm"> July 2023 - present</p>

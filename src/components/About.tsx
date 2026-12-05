@@ -1,22 +1,21 @@
 const About = () => {
   return (
-    <main className="mt-12" aria-labelledby="projects-heading">
+    <main className="mt-9" aria-labelledby="projects-heading">
       {/* Projects Heading */}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 py-3">
         <h2
           id="projects-heading"
           className="text-header text-(--color-header-text) font-poppins"
         >
-          About
+          ABOUT ME
         </h2>
       </div>
 
-      <article className="text-normal pt-3">
-        <ul className="space-y-6">
+      <article className="text-normal mt-3">
+        <ul className="space-y-3">
           <li>
-            I'm a Full-Stack Developer, building modern web
-            applications and exploring AI-powered solutions that solve
-            real-world problems.
+            I'm a Full-Stack Developer, building modern web applications and
+            exploring AI-powered solutions that solve real-world problems.
           </li>
           <li>
             I work across the stack, with a stronger focus on Backend
