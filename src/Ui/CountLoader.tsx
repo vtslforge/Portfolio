@@ -15,7 +15,7 @@ const CountLoader = () => {
           <motion.span
             key={i}
             aria-hidden="true"
-            className="inline-block rounded-full bg-amber-500"
+            className="inline-block rounded-full bg-[#a76b7b]"
             style={{ width: "12.5%", height, originY: 0.5 }}
             animate={{ scaleY: [1, 0.5, 1] }}
             transition={{

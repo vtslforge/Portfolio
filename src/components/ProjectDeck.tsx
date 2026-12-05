@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import { MdArrowOutward, MdPlayCircle } from "react-icons/md";
 import { FaCode, FaShieldHalved } from "react-icons/fa6";
-import { LuBook } from "react-icons/lu";
+// import { LuBook } from "react-icons/lu";
 import {
   SiTypescript,
   SiReact,

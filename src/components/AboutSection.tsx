@@ -75,7 +75,7 @@ const AboutSection = () => {
   return (
     <main className="flex-5 flex flex-col justify-evenly gap-8 md:gap-6">
       <section className="h-40 overflow-hidden rounded-sm sm:h-50 md:h-70 lg:h-60">
-        <img src="/image.png" alt="" className="h-full w-full object-cover" />
+        <img src="/bgprofile.png" alt="" className="h-full w-full object-cover" />
       </section>
 
       {/* Profile description and social links */}
