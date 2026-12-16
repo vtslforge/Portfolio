@@ -67,7 +67,7 @@ const ProjectDeck = () => {
         { name: "React Player", color: "#E879F9", icon: <MdPlayCircle /> },
       ],
 
-      image: "/Projects/orbitspace.png",
+      image: "/Projects/orbitspace.jpg",
       link: "https://orbitspace16.netlify.app/",
       github: "https://github.com/vtslforge/OrbitSpace",
       // docs: "docs",
