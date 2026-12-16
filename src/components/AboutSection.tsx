@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import CountLoader from "../Ui/CountLoader";
 
 import { CgInstagram } from "react-icons/cg";
 import { VscGithubAlt } from "react-icons/vsc";
@@ -6,7 +7,6 @@ import { FaXTwitter, FaLinkedinIn } from "react-icons/fa6";
 import { TfiEye } from "react-icons/tfi";
 import { IoMailOutline } from "react-icons/io5";
 import { RiExternalLinkFill } from "react-icons/ri";
-import CountLoader from "../Ui/CountLoader";
 
 const socialLinks = [
   {
@@ -75,7 +75,11 @@ const AboutSection = () => {
   return (
     <main className="flex-5 flex flex-col justify-evenly gap-8 md:gap-6">
       <section className="h-40 overflow-hidden rounded-sm sm:h-50 md:h-70 lg:h-60">
-        <img src="/bgprofile.png" alt="" className="h-full w-full object-cover" />
+        <img
+          src="/cat.jpg"
+          alt=""
+          className="h-full w-full object-cover"
+        />
       </section>
 
       {/* Profile description and social links */}

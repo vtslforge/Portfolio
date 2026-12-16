@@ -22,11 +22,6 @@ const About = () => {
             Development, building scalable systems, APIs, and integrating AI
             technologies into applications.
           </li>
-          <li>
-            Completed my BCA from Presidency University and currently pursuing
-            my MCA, constantly learning, experimenting, and turning ideas into
-            working products.
-          </li>
         </ul>
       </article>
     </main>

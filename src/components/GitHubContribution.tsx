@@ -17,8 +17,10 @@ const GitHubContribution = () => {
           blockMargin={3}
           blockRadius={6}
           fontSize={14}
-          theme={{
-            light: ["#F8F5F6", "#CDA8B0", "#A76B7B", "#965064", "#603344"],
+theme={{
+            // Inspired by the lush, sunlit ivy foliage:
+            // Soft pale sage -> bright leaf green -> deep foliage green -> rich dark ivy
+            light: ["#F4F8F1", "#A6D388", "#599A37", "#386C1D", "#1C3C0E"],
           }}
           showTotalCount
         />
