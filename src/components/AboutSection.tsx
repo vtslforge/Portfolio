@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import CountLoader from "../Ui/CountLoader";
 
 import { CgInstagram } from "react-icons/cg";
+import { BsActivity } from "react-icons/bs";
 import { VscGithubAlt } from "react-icons/vsc";
 import { FaXTwitter, FaLinkedinIn } from "react-icons/fa6";
-import { TfiEye } from "react-icons/tfi";
+import { MdVerified } from "react-icons/md";
 import { IoMailOutline } from "react-icons/io5";
 import { RiExternalLinkFill } from "react-icons/ri";
 
@@ -93,12 +94,13 @@ const AboutSection = () => {
         <article className="flex flex-col w-full gap-3 justify-center h-full text-normal">
           <span className="text-(--color-header-text) justify-between  font-poppins flex items-center gap-2 text-3xl text-nowrap w-full">
             <span className="flex items-center gap-1">
-              <p>Vatsalya</p>
-              <img src="/verified.png" className="h-5 w-5" alt="" />
+              <p className=" text-2xl md:text-3xl">Vatsalya</p>
+              <MdVerified size={18} color="#1D9BF0" />
             </span>
-            <span className="flex items-center gap-2 justify-center ">
-              <TfiEye color="#ffffff81" size={18} />
-              <p className="text-[15px] text-[#ffffff81]">
+            <div className="flex items-center gap-2 justify-center ">
+              <BsActivity color="#ffffff81" size={12} />
+              
+              <p className="text-[12px] text-[#ffffff81]">
                 {visitorLoading ? (
                   <CountLoader />
                 ) : visitors !== null ? (
@@ -107,7 +109,7 @@ const AboutSection = () => {
                   <CountLoader />
                 )}
               </p>
-            </span>
+            </div>
           </span>
 
           <p>Full-Stack Dev - Web & AI Systems</p>
