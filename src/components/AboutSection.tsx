@@ -61,7 +61,7 @@ const AboutSection = () => {
         if (error instanceof Error && error.name !== "AbortError") {
           setVisitors(null);
         }
-      } finally {
+      } finally {  
         if (!controller.signal.aborted) {
           setVisitorLoading(false);
         }
@@ -111,7 +111,6 @@ const AboutSection = () => {
               </p>
             </div>
           </span>
-
           <p>Full-Stack Dev - Web & AI Systems</p>
 
           <div className="flex items-center gap-4">
